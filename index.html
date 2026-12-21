@@ -942,6 +942,49 @@ nav {
 #contact .contact-socials a:hover {
   color: var(--rust);
 }
+
+/* Keep neighbouring cards from stretching when one expands */
+.research-grid {
+  align-items: start;
+}
+
+.research-details summary {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 0;
+  color: var(--rust);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.research-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.research-details summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.research-details .show-less {
+  display: none;
+}
+
+.research-details[open] .show-more {
+  display: none;
+}
+
+.research-details[open] .show-less {
+  display: inline;
+}
+
+.research-expanded {
+  padding-top: 10px;
+}
+  
 </style>
 </head>
 
@@ -1069,22 +1112,36 @@ nav {
         <div class="research-grid">
           <article class="research-card">
             <h3>Solar System Atmospheres as Natural Spectroscopy Laboratories</h3>
+          
             <p>
-              Accurate high resolution molecular spectra are key to identify molecules in planetary atmospheres, but for large molecules these are very 
-              challenging to obtain theoretical or experimentally. Solar System atmospheres provide high SNR spectroscopically rich targets whose chemical
-              composition has been studied over decades. I obtain high-resolution spectra of solar system atmospheres from world-class telescopes to extract
-              empirical linelists of molecules known to be present in these atmospheres: I used VLT-ESPRESSO observations of Titan to map for the first time 
-              the visible spectrum of Methane (CH4). This will allow to search for CH4, a possible biosignature in rocky planets, using High-Resolution 
-              Cross-Correlation Spectroscopy in optical wavelengths.
-              
+              Accurate high-resolution molecular spectra are key to identifying
+              molecules in planetary atmospheres, but for large molecules these
+              are very challenging to obtain theoretically or experimentally.
             </p>
-
-            <!-- Optional research image:
-            <img class="research-image"
-                 src="images/research.jpg"
-                 alt="Describe your research figure"
-                 loading="lazy">
-            -->
+          
+            <details class="research-details">
+              <summary>
+                <span class="show-more">See more +</span>
+                <span class="show-less">See less −</span>
+              </summary>
+          
+              <div class="research-expanded">
+                <p>
+                  Solar System atmospheres provide high-SNR, spectroscopically rich
+                  targets whose chemical composition has been studied over decades.
+                  I obtain high-resolution spectra of Solar System atmospheres from
+                  world-class telescopes to extract empirical line lists of molecules
+                  known to be present in these atmospheres.
+                </p>
+          
+                <p>
+                  I used VLT-ESPRESSO observations of Titan to map, for the first time,
+                  the visible spectrum of methane (CH₄). This will enable searches
+                  for CH₄, a possible biosignature in rocky planets, using
+                  High-Resolution Cross-Correlation Spectroscopy at optical wavelengths.
+                </p>
+              </div>
+            </details>
           </article>
 
           <article class="research-card">
