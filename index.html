@@ -943,46 +943,32 @@ nav {
   color: var(--rust);
 }
 
-/* Keep neighbouring cards from stretching when one expands */
+/* EXPANDABLE RESEARCH CARDS */
 .research-grid {
   align-items: start;
 }
 
-.research-details summary {
-  display: inline-block;
+.research-expanded[hidden] {
+  display: none;
+}
+
+.research-toggle {
+  display: block;
   margin-top: 12px;
   padding: 6px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
   color: var(--rust);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  list-style: none;
-  border-bottom: 1px solid currentColor;
 }
 
-.research-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.research-details summary:focus-visible {
+.research-toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
-}
-
-.research-details .show-less {
-  display: none;
-}
-
-.research-details[open] .show-more {
-  display: none;
-}
-
-.research-details[open] .show-less {
-  display: inline;
-}
-
-.research-expanded {
-  padding-top: 10px;
 }
   
 </style>
@@ -1119,29 +1105,36 @@ nav {
               are very challenging to obtain theoretically or experimentally.
             </p>
           
-            <details class="research-details">
-              <summary>
-                <span class="show-more">See more +</span>
-                <span class="show-less">See less −</span>
-              </summary>
+           <div class="research-expanded" hidden>
+            <p>
+              Solar System atmospheres provide high-SNR, spectroscopically rich
+              targets whose chemical composition has been studied over decades.
+              I obtain high-resolution spectra of Solar System atmospheres from
+              world-class telescopes to extract empirical line lists of molecules
+              known to be present in these atmospheres.
+            </p>
           
-              <div class="research-expanded">
-                <p>
-                  Solar System atmospheres provide high-SNR, spectroscopically rich
-                  targets whose chemical composition has been studied over decades.
-                  I obtain high-resolution spectra of Solar System atmospheres from
-                  world-class telescopes to extract empirical line lists of molecules
-                  known to be present in these atmospheres.
-                </p>
+            <p>
+              I used VLT-ESPRESSO observations of Titan to map, for the first time,
+              the visible spectrum of methane (CH₄). This will enable searches
+              for CH₄, a possible biosignature in rocky planets, using
+              High-Resolution Cross-Correlation Spectroscopy at optical wavelengths.
+            </p>
+          </div>
           
-                <p>
-                  I used VLT-ESPRESSO observations of Titan to map, for the first time,
-                  the visible spectrum of methane (CH₄). This will enable searches
-                  for CH₄, a possible biosignature in rocky planets, using
-                  High-Resolution Cross-Correlation Spectroscopy at optical wavelengths.
-                </p>
-              </div>
-            </details>
+          <button
+            class="research-toggle"
+            type="button"
+            aria-expanded="false"
+            onclick="
+              const expanded = this.getAttribute('aria-expanded') !== 'true';
+              this.setAttribute('aria-expanded', String(expanded));
+              this.previousElementSibling.hidden = !expanded;
+              this.textContent = expanded ? 'See less −' : 'See more +';
+            "
+          >
+            See more +
+          </button>
           </article>
 
           <article class="research-card">
