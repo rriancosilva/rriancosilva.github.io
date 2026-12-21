@@ -1103,38 +1103,43 @@ nav {
               Accurate high-resolution molecular spectra are key to identifying
               molecules in planetary atmospheres, but for large molecules these
               are very challenging to obtain theoretically or experimentally.
+              Solar System atmospheres provide<span
+                class="research-ellipsis"
+                aria-hidden="true"
+              >…</span>
+              <span
+                class="research-expanded"
+                id="research-solar-details"
+                hidden
+              >
+                high-SNR, spectroscopically rich targets whose chemical composition
+                has been studied over decades. I obtain high-resolution spectra
+                of Solar System atmospheres from world-class telescopes to extract
+                empirical line lists of molecules known to be present in these
+                atmospheres. I used VLT-ESPRESSO observations of Titan to map,
+                for the first time, the visible spectrum of methane (CH₄).
+                This will enable searches for CH₄, a possible biosignature in
+                rocky planets, using High-Resolution Cross-Correlation
+                Spectroscopy at optical wavelengths.
+              </span>
             </p>
           
-           <div class="research-expanded" hidden>
-            <p>
-              Solar System atmospheres provide high-SNR, spectroscopically rich
-              targets whose chemical composition has been studied over decades.
-              I obtain high-resolution spectra of Solar System atmospheres from
-              world-class telescopes to extract empirical line lists of molecules
-              known to be present in these atmospheres.
-            </p>
-          
-            <p>
-              I used VLT-ESPRESSO observations of Titan to map, for the first time,
-              the visible spectrum of methane (CH₄). This will enable searches
-              for CH₄, a possible biosignature in rocky planets, using
-              High-Resolution Cross-Correlation Spectroscopy at optical wavelengths.
-            </p>
-          </div>
-          
-          <button
-            class="research-toggle"
-            type="button"
-            aria-expanded="false"
-            onclick="
-              const expanded = this.getAttribute('aria-expanded') !== 'true';
-              this.setAttribute('aria-expanded', String(expanded));
-              this.previousElementSibling.hidden = !expanded;
-              this.textContent = expanded ? 'See less −' : 'See more +';
-            "
-          >
-            See more +
-          </button>
+            <button
+              class="research-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="research-solar-details"
+              onclick="
+                const card = this.closest('.research-card');
+                const expanded = this.getAttribute('aria-expanded') !== 'true';
+                this.setAttribute('aria-expanded', String(expanded));
+                card.querySelector('.research-expanded').hidden = !expanded;
+                card.querySelector('.research-ellipsis').hidden = expanded;
+                this.textContent = expanded ? 'See less −' : 'See more +';
+              "
+            >
+              See more +
+            </button>
           </article>
 
           <article class="research-card">
